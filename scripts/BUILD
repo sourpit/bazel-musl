@@ -9,9 +9,9 @@ genrule(
     cmd = """
     TMPDIR=$$(mktemp -d)
     trap 'rm -rf $$TMPDIR' EXIT
-    $(location //src:bazel) --batch --output_user_root=$$TMPDIR help completion bash > $@
+    $(location //src:bazel_nojdk) --batch --output_user_root=$$TMPDIR help completion bash > $@
     """,
-    tools = ["//src:bazel"],
+    tools = ["//src:bazel_nojdk"],
     visibility = [
         "//scripts/packages:__subpackages__",
         "//src/test/py/bazel:__pkg__",
